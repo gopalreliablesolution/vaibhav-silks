@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Footer } from '@/components/Footer';
 import { HeroHeader } from '@/components/HeroHeader';
 
 export default function Home() {
@@ -39,6 +40,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <Footer />
     </main>
   );
 }
