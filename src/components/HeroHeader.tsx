@@ -31,15 +31,15 @@ export function HeroHeader() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((item, idx) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`whitespace-nowrap text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap text-base font-medium transition-colors ${
                   idx === 0
                     ? 'text-[#0072BC]'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    : 'text-[#334155] hover:text-[#0F172A]'
                 }`}
               >
                 {item.label}
@@ -50,7 +50,7 @@ export function HeroHeader() {
           <div className="flex items-center gap-2.5">
             <Link
               href="#quote"
-              className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#0072BC] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#005B96] sm:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#0072BC] px-5 py-2.5 text-base font-semibold text-white transition hover:bg-[#005B96] sm:inline-flex"
             >
               Get a quote
             </Link>
