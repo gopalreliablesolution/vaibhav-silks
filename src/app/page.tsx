@@ -33,7 +33,7 @@ export default function Home() {
 
           <Link
             href="#fabrics"
-            className="inline-flex w-fit shrink-0 items-center justify-center border-2 border-[#0072BC] bg-transparent px-8 py-3.5 text-base font-bold uppercase tracking-wider text-[#0072BC] shadow-[5px_5px_0_0_#0072BC] transition-all duration-150 hover:border-[#F58220] hover:bg-[#0072BC] hover:text-[#F58220] hover:shadow-[5px_5px_0_0_#F58220]"
+            className="inline-flex w-fit shrink-0 items-center justify-center border-2 border-[#F58220] bg-transparent px-8 py-3.5 text-base font-bold uppercase tracking-wider text-[#F58220] shadow-[5px_5px_0_0_#F58220] transition-all duration-150 hover:border-[#0072BC] hover:bg-[#F58220] hover:text-[#0072BC] hover:shadow-[5px_5px_0_0_#0072BC]"
           >
             Explore
           </Link>

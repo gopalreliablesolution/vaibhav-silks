@@ -24,10 +24,10 @@ export function HeroHeader() {
             <Image
               src="/images/vaibhav-logo.svg"
               alt="Vaibhav Silks"
-              width={140}
-              height={56}
+              width={115}
+              height={46}
               priority
-              className="h-12 w-auto sm:h-14"
+              className="h-10 w-auto sm:h-11"
             />
           </Link>
 
