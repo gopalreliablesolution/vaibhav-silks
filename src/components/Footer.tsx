@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden bg-[#0B2A4A] py-8 sm:py-10">
+    <footer className="relative w-full overflow-hidden bg-[#0B2A4A] py-12 sm:py-14">
       <Image
         src="/images/footer-bg.jpg"
         alt="Vaibhav Silks woven fabric background"
@@ -14,8 +14,8 @@ export function Footer() {
       <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        <div className="rounded-2xl bg-white px-8 py-7 shadow-xl sm:px-12 sm:py-9">
-          <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="rounded-2xl bg-white px-8 py-10 shadow-xl sm:px-14 sm:py-12">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left Column: Logo + Statement + CTA */}
             <div className="flex flex-col justify-between gap-5 lg:col-span-5">
               <div>
@@ -145,7 +145,7 @@ export function Footer() {
           </div>
 
           {/* Copyright Inside Box */}
-          <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#64748B]">
+          <div className="mt-8 border-t border-[#E2E8F0] pt-5 text-center text-xs text-[#64748B]">
             Copyright © {new Date().getFullYear()} Vaibhav Silks. All rights reserved.
           </div>
         </div>
