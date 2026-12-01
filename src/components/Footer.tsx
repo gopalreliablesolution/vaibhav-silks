@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden bg-[#0B2A4A] py-14 sm:py-20">
+    <footer className="relative w-full overflow-hidden bg-[#0B2A4A] py-8 sm:py-10">
       <Image
         src="/images/footer-bg.jpg"
         alt="Vaibhav Silks woven fabric background"
@@ -13,22 +13,22 @@ export function Footer() {
       />
       <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-white p-10 shadow-xl sm:p-14 lg:p-16">
-          <div className="grid gap-12 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="rounded-2xl bg-white px-8 py-7 shadow-xl sm:px-12 sm:py-9">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
             {/* Left Column: Logo + Statement + CTA */}
-            <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+            <div className="flex flex-col justify-between gap-5 lg:col-span-5">
               <div>
                 <Link href="/" aria-label="Vaibhav Silks" className="inline-block">
                   <Image
                     src="/images/vaibhav-logo.svg"
                     alt="Vaibhav Silks"
-                    width={130}
-                    height={52}
-                    className="h-12 w-auto"
+                    width={120}
+                    height={48}
+                    className="h-11 w-auto"
                   />
                 </Link>
-                <h2 className="mt-8 max-w-sm text-2xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-3xl">
+                <h2 className="mt-4 max-w-sm text-xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-2xl">
                   Trusted woven fabric manufacturer &amp; exporter since 1990.
                 </h2>
               </div>
@@ -36,7 +36,7 @@ export function Footer() {
               <div>
                 <Link
                   href="#quote"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0072BC] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#005B96]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0072BC] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#005B96]"
                 >
                   <span>Request a Bulk Quote</span>
                   <span aria-hidden="true">→</span>
@@ -45,11 +45,11 @@ export function Footer() {
             </div>
 
             {/* Right Column: Links, Visit Us, Contact, Pills */}
-            <div className="flex flex-col justify-between gap-10 lg:col-span-7">
-              <div className="grid gap-8 sm:grid-cols-2">
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <h3 className="text-sm font-semibold text-[#0F172A]">Catalogue &amp; Company</h3>
-                  <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#475569]">
+                  <div className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-[#475569]">
                     <Link href="/" className="hover:text-[#0072BC]">
                       Home
                     </Link>
@@ -73,7 +73,7 @@ export function Footer() {
 
                 <div>
                   <h3 className="text-sm font-semibold text-[#0F172A]">Resources</h3>
-                  <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#475569]">
+                  <div className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-[#475569]">
                     <Link href="#quote" className="hover:text-[#0072BC]">
                       Request a Quote
                     </Link>
@@ -93,18 +93,18 @@ export function Footer() {
                 </div>
               </div>
 
-              <div className="grid gap-8 border-t border-[#E2E8F0] pt-8 sm:grid-cols-2">
-                <div>
+              <div className="grid gap-6 border-t border-[#E2E8F0] pt-5 sm:grid-cols-12">
+                <div className="sm:col-span-5">
                   <h3 className="text-sm font-semibold text-[#0F172A]">Visit us</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                     580–581, Upper Ground Floor, Jash Textile Market, Ring Road, Surat – 395002,
                     Gujarat, India
                   </p>
                 </div>
 
-                <div>
+                <div className="sm:col-span-3">
                   <h3 className="text-sm font-semibold text-[#0F172A]">Contact</h3>
-                  <div className="mt-3 space-y-1.5 text-sm text-[#475569]">
+                  <div className="mt-1.5 space-y-1 text-xs text-[#475569]">
                     <p>
                       <a href="mailto:sales@vaibhavsilks.com" className="hover:text-[#0072BC]">
                         sales@vaibhavsilks.com
@@ -117,35 +117,35 @@ export function Footer() {
                     </p>
                   </div>
                 </div>
-              </div>
 
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://wa.me/918000123187"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-[#CBD5E1] px-5 py-2 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
-                >
-                  WhatsApp
-                </a>
-                <a
-                  href="mailto:sales@vaibhavsilks.com"
-                  className="rounded-full border border-[#CBD5E1] px-5 py-2 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
-                >
-                  Email Sales
-                </a>
-                <a
-                  href="tel:+918000123187"
-                  className="rounded-full border border-[#CBD5E1] px-5 py-2 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
-                >
-                  Call Surat Office
-                </a>
+                <div className="flex flex-wrap items-center gap-2 sm:col-span-4 sm:justify-end">
+                  <a
+                    href="https://wa.me/918000123187"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-[#CBD5E1] px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
+                  >
+                    WhatsApp
+                  </a>
+                  <a
+                    href="mailto:sales@vaibhavsilks.com"
+                    className="rounded-full border border-[#CBD5E1] px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
+                  >
+                    Email Sales
+                  </a>
+                  <a
+                    href="tel:+918000123187"
+                    className="rounded-full border border-[#CBD5E1] px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
+                  >
+                    Call Office
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Copyright Inside Box */}
-          <div className="mt-10 border-t border-[#E2E8F0] pt-6 text-center text-xs text-[#64748B]">
+          <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#64748B]">
             Copyright © {new Date().getFullYear()} Vaibhav Silks. All rights reserved.
           </div>
         </div>
