@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { FABRIC_CATEGORIES, FINISHED_PRODUCTS } from '@/data/catalogue';
-import { LOCALE_LABELS, Locale, SUPPORTED_LOCALES, UI_STRINGS } from '@/lib/i18n';
+import { DEFAULT_LOCALE, LOCALE_LABELS, Locale, SUPPORTED_LOCALES, UI_STRINGS } from '@/lib/i18n';
 
-export function SiteHeader({ locale }: { locale: Locale }) {
+export function SiteHeader({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [megaMenu, setMegaMenu] = useState<'fabrics' | 'finished' | null>(null);
   const pathname = usePathname();
@@ -22,78 +22,63 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     return `/${target}`;
   };
 
+  const navLinks = [
+    { href: `/${locale}`, label: t.home, key: 'home' as const },
+    { href: `/${locale}/about-us`, label: t.about, key: 'about' as const },
+    { href: `/${locale}/fabrics`, label: t.fabrics, key: 'fabrics' as const },
+    { href: `/${locale}/finished-textile-products`, label: t.finished, key: 'finished' as const },
+    { href: `/${locale}/export`, label: t.export, key: 'export' as const },
+    { href: `/${locale}/contact-us`, label: t.contact, key: 'contact' as const },
+  ];
+
+  const isActive = (href: string, key: string) => {
+    if (key === 'home') return pathname === `/${locale}`;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm"
+    <div
+      className="relative z-40 mx-auto w-full max-w-[1200px] px-4 pt-5 sm:px-6 lg:px-8"
       onMouseLeave={() => setMegaMenu(null)}
     >
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header className="flex items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white px-5 py-2.5 shadow-sm">
         <Link href={`/${locale}`} aria-label="Vaibhav Silks" className="shrink-0">
           <Image
             src="/images/vaibhav-logo.svg"
             alt="Vaibhav Silks"
-            width={110}
-            height={44}
+            width={115}
+            height={46}
             priority
-            className="h-10 w-auto"
+            className="h-10 w-auto sm:h-11"
           />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-          <Link
-            href={`/${locale}`}
-            className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
-          >
-            {t.home}
-          </Link>
-          <Link
-            href={`/${locale}/about-us`}
-            className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
-          >
-            {t.about}
-          </Link>
-
-          <div onMouseEnter={() => setMegaMenu('fabrics')}>
-            <Link
-              href={`/${locale}/fabrics`}
-              className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
+          {navLinks.map((item) => (
+            <div
+              key={item.href}
+              onMouseEnter={() => {
+                if (item.key === 'fabrics' || item.key === 'finished') setMegaMenu(item.key);
+                else setMegaMenu(null);
+              }}
             >
-              {t.fabrics} ▾
-            </Link>
-          </div>
-
-          <div onMouseEnter={() => setMegaMenu('finished')}>
-            <Link
-              href={`/${locale}/finished-textile-products`}
-              className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
-            >
-              {t.finished} ▾
-            </Link>
-          </div>
-
-          <Link
-            href={`/${locale}/applications`}
-            className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
-          >
-            {t.applications}
-          </Link>
-          <Link
-            href={`/${locale}/export`}
-            className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
-          >
-            {t.export}
-          </Link>
-          <Link
-            href={`/${locale}/contact-us`}
-            className="whitespace-nowrap text-sm font-medium text-[#475569] hover:text-[#0072BC]"
-          >
-            {t.contact}
-          </Link>
+              <Link
+                href={item.href}
+                className={`whitespace-nowrap text-base font-medium transition-colors ${
+                  isActive(item.href, item.key)
+                    ? 'text-[#0072BC]'
+                    : 'text-[#334155] hover:text-[#0F172A]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            </div>
+          ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex items-center gap-2.5">
           <div
-            className="hidden items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1 text-xs sm:flex"
+            className="hidden items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-1 text-[11px] xl:flex"
             aria-label="Language selector"
           >
             {SUPPORTED_LOCALES.map((loc) => (
@@ -114,7 +99,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
           <Link
             href={`/${locale}/request-a-quote`}
-            className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#0072BC] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#005B96] sm:inline-flex"
+            className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#0072BC] px-5 py-2.5 text-base font-semibold text-white transition hover:bg-[#005B96] sm:inline-flex"
           >
             {t.getQuote}
           </Link>
@@ -122,75 +107,72 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            aria-label="Open menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] lg:hidden"
+            aria-label="Open navigation menu"
+            aria-expanded={drawerOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] transition hover:bg-[#F8FAFC] lg:hidden"
           >
             <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={1.75}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Desktop Mega-Menu */}
+      {/* Mega-Menu Dropdown */}
       {megaMenu === 'fabrics' && (
-        <div className="hidden border-t border-[#E2E8F0] bg-white shadow-lg lg:block">
-          <div className="mx-auto max-w-[1280px] px-8 py-6">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0072BC]">
-                13 Woven Fabric Categories
-              </span>
+        <div className="absolute left-4 right-4 top-full z-50 mt-2 hidden rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xl sm:left-6 sm:right-6 lg:block lg:left-8 lg:right-8">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0072BC]">
+              13 Woven Fabric Categories
+            </span>
+            <Link
+              href={`/${locale}/fabrics`}
+              onClick={() => setMegaMenu(null)}
+              className="text-xs font-semibold text-[#0F172A] hover:text-[#0072BC]"
+            >
+              View all categories →
+            </Link>
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {FABRIC_CATEGORIES.map((cat) => (
               <Link
-                href={`/${locale}/fabrics`}
+                key={cat.slug}
+                href={`/${locale}/fabrics/${cat.slug}`}
                 onClick={() => setMegaMenu(null)}
-                className="text-xs font-semibold text-[#0F172A] hover:text-[#0072BC]"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#0072BC]"
               >
-                View all categories →
+                {cat.name}
               </Link>
-            </div>
-            <div className="grid grid-cols-4 gap-3">
-              {FABRIC_CATEGORIES.map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={`/${locale}/fabrics/${cat.slug}`}
-                  onClick={() => setMegaMenu(null)}
-                  className="rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-[#0F172A] hover:border-[#E2E8F0] hover:bg-[#F8FAFC] hover:text-[#0072BC]"
-                >
-                  {cat.name}
-                </Link>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       )}
 
       {megaMenu === 'finished' && (
-        <div className="hidden border-t border-[#E2E8F0] bg-white shadow-lg lg:block">
-          <div className="mx-auto max-w-[1280px] px-8 py-6">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0072BC]">
-                7 Finished Textile Product Lines
-              </span>
+        <div className="absolute left-4 right-4 top-full z-50 mt-2 hidden rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xl sm:left-6 sm:right-6 lg:block lg:left-8 lg:right-8">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0072BC]">
+              7 Finished Textile Product Lines
+            </span>
+            <Link
+              href={`/${locale}/finished-textile-products`}
+              onClick={() => setMegaMenu(null)}
+              className="text-xs font-semibold text-[#0F172A] hover:text-[#0072BC]"
+            >
+              View all finished products →
+            </Link>
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {FINISHED_PRODUCTS.map((item) => (
               <Link
-                href={`/${locale}/finished-textile-products`}
+                key={item.slug}
+                href={`/${locale}/finished-textile-products/${item.slug}`}
                 onClick={() => setMegaMenu(null)}
-                className="text-xs font-semibold text-[#0F172A] hover:text-[#0072BC]"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#0072BC]"
               >
-                View all finished products →
+                {item.name}
               </Link>
-            </div>
-            <div className="grid grid-cols-4 gap-3">
-              {FINISHED_PRODUCTS.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/${locale}/finished-textile-products/${item.slug}`}
-                  onClick={() => setMegaMenu(null)}
-                  className="rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-[#0F172A] hover:border-[#E2E8F0] hover:bg-[#F8FAFC] hover:text-[#0072BC]"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       )}
@@ -205,42 +187,35 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <Image
                   src="/images/vaibhav-logo.svg"
                   alt="Vaibhav Silks"
-                  width={105}
-                  height={42}
-                  className="h-9 w-auto"
+                  width={115}
+                  height={46}
+                  className="h-10 w-auto"
                 />
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  aria-label="Close menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0]"
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A]"
                 >
                   ✕
                 </button>
               </div>
 
-              <nav className="mt-5 flex flex-col gap-2 text-sm font-medium text-[#0F172A]">
-                <Link href={`/${locale}`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.home}
-                </Link>
-                <Link href={`/${locale}/about-us`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.about}
-                </Link>
-                <Link href={`/${locale}/fabrics`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.fabrics}
-                </Link>
-                <Link href={`/${locale}/finished-textile-products`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.finished}
-                </Link>
-                <Link href={`/${locale}/applications`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.applications}
-                </Link>
-                <Link href={`/${locale}/export`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.export}
-                </Link>
-                <Link href={`/${locale}/contact-us`} onClick={() => setDrawerOpen(false)} className="py-2">
-                  {t.contact}
-                </Link>
+              <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile Primary">
+                {navLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setDrawerOpen(false)}
+                    className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                      isActive(item.href, item.key)
+                        ? 'bg-[#F8FAFC] text-[#0072BC]'
+                        : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </nav>
 
               <div className="mt-4 flex gap-2 border-t border-[#E2E8F0] pt-4">
@@ -271,6 +246,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </aside>
         </div>
       )}
-    </header>
+    </div>
   );
 }
