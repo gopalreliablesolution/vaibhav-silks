@@ -14,23 +14,6 @@ export function CurtainScrollShell({
   const busyRef = useRef(false);
   const lastWheelAtRef = useRef(0);
 
-  const getActiveContainer = () => {
-    const idx = activeRef.current;
-    return idx > 0 ? slideRefs.current[idx] : null;
-  };
-
-  const canGoNext = () => {
-    const el = getActiveContainer();
-    if (!el) return true;
-    return el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
-  };
-
-  const canGoPrev = () => {
-    const el = getActiveContainer();
-    if (!el) return true;
-    return el.scrollTop <= 10;
-  };
-
   const playSlideAnimations = (target: number) => {
     if (target === 1) {
       gsap.fromTo(
@@ -142,6 +125,23 @@ export function CurtainScrollShell({
   );
 
   useEffect(() => {
+    const getActiveContainer = () => {
+      const idx = activeRef.current;
+      return idx > 0 ? slideRefs.current[idx] : null;
+    };
+
+    const canGoNext = () => {
+      const el = getActiveContainer();
+      if (!el) return true;
+      return el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
+    };
+
+    const canGoPrev = () => {
+      const el = getActiveContainer();
+      if (!el) return true;
+      return el.scrollTop <= 10;
+    };
+
     for (let i = 1; i < totalSlides; i++) {
       const el = slideRefs.current[i];
       if (el) {

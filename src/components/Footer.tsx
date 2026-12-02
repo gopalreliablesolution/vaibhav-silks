@@ -1,5 +1,9 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n';
 
 const STATS = [
   { value: '1990', label: 'Established in Surat, India' },
@@ -9,6 +13,8 @@ const STATS = [
 ];
 
 export function Footer() {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
   return (
     <footer
       id="footer-slide"
@@ -42,7 +48,7 @@ export function Footer() {
             {/* Left Column: Logo + Statement + CTA */}
             <div className="flex flex-col justify-between gap-8 lg:col-span-4 lg:border-r lg:border-[#E2E8F0] lg:pr-10">
               <div>
-                <Link href="/" aria-label="Vaibhav Silks" className="inline-block">
+                <Link href={`/${locale}`} aria-label="Vaibhav Silks" className="inline-block">
                   <Image
                     src="/images/vaibhav-logo.svg"
                     alt="Vaibhav Silks"
@@ -58,7 +64,7 @@ export function Footer() {
 
               <div>
                 <Link
-                  href="#quote"
+                  href={`/${locale}/request-a-quote`}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#0072BC] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#005B96]"
                 >
                   <span>Request a Bulk Quote</span>
@@ -73,22 +79,22 @@ export function Footer() {
                 <div className="sm:border-r sm:border-[#E2E8F0] sm:pr-8">
                   <h3 className="text-sm font-semibold text-[#0F172A]">Catalogue &amp; Company</h3>
                   <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#475569]">
-                    <Link href="/" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}`} className="hover:text-[#0072BC]">
                       Home
                     </Link>
-                    <Link href="#about" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/about-us`} className="hover:text-[#0072BC]">
                       About Us
                     </Link>
-                    <Link href="#fabrics" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/fabrics`} className="hover:text-[#0072BC]">
                       Fabrics
                     </Link>
-                    <Link href="#finished" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/finished-textile-products`} className="hover:text-[#0072BC]">
                       Finished Products
                     </Link>
-                    <Link href="#export" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/export`} className="hover:text-[#0072BC]">
                       Export
                     </Link>
-                    <Link href="#contact" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/contact-us`} className="hover:text-[#0072BC]">
                       Contact Us
                     </Link>
                   </div>
@@ -97,19 +103,19 @@ export function Footer() {
                 <div>
                   <h3 className="text-sm font-semibold text-[#0F172A]">Resources</h3>
                   <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#475569]">
-                    <Link href="#quote" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/request-a-quote`} className="hover:text-[#0072BC]">
                       Request a Quote
                     </Link>
-                    <Link href="#applications" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/applications`} className="hover:text-[#0072BC]">
                       Applications
                     </Link>
-                    <Link href="#catalogue" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/catalogue`} className="hover:text-[#0072BC]">
                       Catalogue
                     </Link>
-                    <Link href="#privacy" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/privacy-policy`} className="hover:text-[#0072BC]">
                       Privacy Policy
                     </Link>
-                    <Link href="#terms" className="hover:text-[#0072BC]">
+                    <Link href={`/${locale}/terms`} className="hover:text-[#0072BC]">
                       Terms
                     </Link>
                   </div>

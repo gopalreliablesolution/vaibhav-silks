@@ -1,20 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+
+const subscribe = () => () => {};
 
 export function CookieConsentBanner() {
-  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const needsConsent = useSyncExternalStore(
+    subscribe,
+    () => !localStorage.getItem('vs_consent'),
+    () => false
+  );
 
-  useEffect(() => {
-    const saved = localStorage.getItem('vs_consent');
-    if (!saved) setVisible(true);
-  }, []);
-
-  if (!visible) return null;
+  if (!needsConsent || dismissed) return null;
 
   const accept = (choice: 'accepted' | 'essential') => {
     localStorage.setItem('vs_consent', choice);
-    setVisible(false);
+    setDismissed(true);
   };
 
   return (

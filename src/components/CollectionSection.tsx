@@ -1,14 +1,20 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n';
 
 const COLLECTION_ITEMS = [
-  { num: '01', title: 'Chiffon', image: '/images/collection/c1.jpg', href: '#fabrics' },
-  { num: '02', title: 'Crepe', image: '/images/collection/c2.jpg', href: '#fabrics' },
-  { num: '03', title: 'Satin', image: '/images/collection/c3.jpg', href: '#fabrics' },
-  { num: '04', title: 'Georgette', image: '/images/collection/c4.jpg', href: '#fabrics' },
+  { num: '01', title: 'Chiffon', image: '/images/collection/c1.jpg', path: '/fabrics/chiffon' },
+  { num: '02', title: 'Crepe', image: '/images/collection/c2.jpg', path: '/fabrics/crepe' },
+  { num: '03', title: 'Satin', image: '/images/collection/c3.jpg', path: '/fabrics/satin' },
+  { num: '04', title: 'Georgette', image: '/images/collection/c4.jpg', path: '/fabrics/georgette' },
 ];
 
 export function CollectionSection() {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
   return (
     <section
       id="fabrics"
@@ -40,7 +46,7 @@ export function CollectionSection() {
           {COLLECTION_ITEMS.map((item) => (
             <Link
               key={item.num}
-              href={item.href}
+              href={`/${locale}${item.path}`}
               className="collection-card group relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-[#0B2A4A] p-7 sm:min-h-[400px] lg:min-h-[430px]"
             >
               <Image
@@ -94,7 +100,7 @@ export function CollectionSection() {
 
         <div className="mt-6 flex justify-end">
           <Link
-            href="#quote"
+            href={`/${locale}/fabrics`}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#0F172A] transition hover:text-[#0072BC]"
           >
             <span>View All Fabric Categories</span>
