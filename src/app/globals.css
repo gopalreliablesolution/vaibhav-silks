@@ -9,3 +9,7 @@
   --brand-dark: #0B2A4A;
   --brand-mark: #E8821E;
 }
+
+html {
+  scroll-behavior: smooth;
+}
