@@ -3,18 +3,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n';
+import { DEFAULT_LOCALE, UI_STRINGS, isValidLocale } from '@/lib/i18n';
 
-const COLLECTION_ITEMS = [
-  { num: '01', title: 'Chiffon', image: '/images/collection/c1.jpg', path: '/fabrics/chiffon' },
-  { num: '02', title: 'Crepe', image: '/images/collection/c2.jpg', path: '/fabrics/crepe' },
-  { num: '03', title: 'Satin', image: '/images/collection/c3.jpg', path: '/fabrics/satin' },
-  { num: '04', title: 'Georgette', image: '/images/collection/c4.jpg', path: '/fabrics/georgette' },
+const COLLECTION_BASE = [
+  { num: '01', image: '/images/collection/c1.jpg', path: '/fabrics/chiffon' },
+  { num: '02', image: '/images/collection/c2.jpg', path: '/fabrics/crepe' },
+  { num: '03', image: '/images/collection/c3.jpg', path: '/fabrics/satin' },
+  { num: '04', image: '/images/collection/c4.jpg', path: '/fabrics/georgette' },
 ];
 
 export function CollectionSection() {
   const params = useParams<{ locale?: string }>();
   const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
+  const t = UI_STRINGS[locale].collection;
+  const items = COLLECTION_BASE.map((item, idx) => ({
+    ...item,
+    title: t.items[idx] ?? item.num,
+  }));
   return (
     <section
       id="fabrics"
@@ -34,16 +39,16 @@ export function CollectionSection() {
         {/* Top Header */}
         <div>
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-            Explore the Collection
+            {t.eyebrow}
           </span>
           <h2 className="mt-3 text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-5xl">
-            Fabric, with purpose.
+            {t.heading}
           </h2>
         </div>
 
         {/* Flush 4-Column Grid with Hover Animation */}
         <div className="mt-7 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#E2E8F0] sm:grid-cols-2 lg:grid-cols-4">
-          {COLLECTION_ITEMS.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.num}
               href={`/${locale}${item.path}`}
@@ -86,7 +91,7 @@ export function CollectionSection() {
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-200">
-                  View Range
+                  {t.viewRange}
                 </p>
               </div>
 
@@ -103,7 +108,7 @@ export function CollectionSection() {
             href={`/${locale}/fabrics`}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#0F172A] transition hover:text-[#0072BC]"
           >
-            <span>View All Fabric Categories</span>
+            <span>{t.viewAll}</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>

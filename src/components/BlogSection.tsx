@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { PointerEvent, useEffect, useRef, useState } from 'react';
+import { DEFAULT_LOCALE, UI_STRINGS, isValidLocale } from '@/lib/i18n';
 
 const ARTICLES = [
   {
@@ -38,6 +40,9 @@ const ARTICLES = [
 ];
 
 export function BlogSection() {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
+  const t = UI_STRINGS[locale].blog;
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const pausedRef = useRef(false);
@@ -108,10 +113,10 @@ export function BlogSection() {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-2xl text-center">
           <span className="blog-heading block text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-            Textile Insights
+            {t.eyebrow}
           </span>
           <h2 className="blog-heading mt-3 text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] sm:text-5xl">
-            From fibers to woven guides and export insights
+            {t.heading}
           </h2>
         </div>
 
@@ -162,7 +167,7 @@ export function BlogSection() {
                   {post.title}
                 </h3>
                 <p className="mt-3 text-xs font-medium text-[#64748B] group-hover:text-[#0F172A]">
-                  Read guide →
+                  {t.readGuide} →
                 </p>
               </div>
             </Link>

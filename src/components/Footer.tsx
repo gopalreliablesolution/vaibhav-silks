@@ -3,18 +3,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n';
+import { DEFAULT_LOCALE, UI_STRINGS, isValidLocale } from '@/lib/i18n';
 
-const STATS = [
-  { value: '1990', label: 'Established in Surat, India' },
-  { value: '13', label: 'Core Woven Fabric Categories' },
-  { value: '7', label: 'Finished Textile Product Lines' },
-  { value: '20ft / 40ft', label: 'Full-Container Export Supply' },
-];
+const STAT_VALUES = ['1990', '13', '7', '20ft / 40ft'] as const;
 
 export function Footer() {
   const params = useParams<{ locale?: string }>();
   const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
+  const t = UI_STRINGS[locale].footer;
+  const nav = UI_STRINGS[locale].nav;
+  const stats = STAT_VALUES.map((value, idx) => ({
+    value,
+    label: t.stats[idx] ?? '',
+  }));
   return (
     <footer
       id="footer-slide"
@@ -32,7 +33,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto w-full max-w-[1440px] space-y-6 px-4 sm:px-8 lg:px-12">
         {/* 4-Stat Credibility Strip */}
         <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/20 bg-white/95 px-8 py-6 shadow-lg backdrop-blur-sm lg:grid-cols-4 lg:gap-8">
-          {STATS.map((stat) => (
+          {stats.map((stat) => (
             <div key={stat.label} className="border-l-2 border-[#0072BC] pl-4">
               <p className="tabular-nums text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
                 {stat.value}
@@ -58,7 +59,7 @@ export function Footer() {
                   />
                 </Link>
                 <h2 className="mt-6 max-w-xs text-xl font-semibold leading-[1.3] tracking-[-0.02em] text-[#0F172A] sm:text-2xl">
-                  Trusted woven fabric manufacturer &amp; exporter since 1990.
+                  {t.statement}
                 </h2>
               </div>
 
@@ -67,7 +68,7 @@ export function Footer() {
                   href={`/${locale}/request-a-quote`}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#0072BC] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#005B96]"
                 >
-                  <span>Request a Bulk Quote</span>
+                  <span>{t.cta}</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -77,46 +78,46 @@ export function Footer() {
             <div className="flex flex-col justify-between gap-8 lg:col-span-8">
               <div className="grid gap-8 sm:grid-cols-2">
                 <div className="sm:border-r sm:border-[#E2E8F0] sm:pr-8">
-                  <h3 className="text-sm font-semibold text-[#0F172A]">Catalogue &amp; Company</h3>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{t.catalogueCompany}</h3>
                   <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#475569]">
                     <Link href={`/${locale}`} className="hover:text-[#0072BC]">
-                      Home
+                      {nav.home}
                     </Link>
                     <Link href={`/${locale}/about-us`} className="hover:text-[#0072BC]">
-                      About Us
+                      {nav.about}
                     </Link>
                     <Link href={`/${locale}/fabrics`} className="hover:text-[#0072BC]">
-                      Fabrics
+                      {nav.fabrics}
                     </Link>
                     <Link href={`/${locale}/finished-textile-products`} className="hover:text-[#0072BC]">
-                      Finished Products
+                      {nav.finished}
                     </Link>
                     <Link href={`/${locale}/export`} className="hover:text-[#0072BC]">
-                      Export
+                      {nav.export}
                     </Link>
                     <Link href={`/${locale}/contact-us`} className="hover:text-[#0072BC]">
-                      Contact Us
+                      {nav.contact}
                     </Link>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F172A]">Resources</h3>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{t.resources}</h3>
                   <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#475569]">
                     <Link href={`/${locale}/request-a-quote`} className="hover:text-[#0072BC]">
-                      Request a Quote
+                      {t.requestQuote}
                     </Link>
                     <Link href={`/${locale}/applications`} className="hover:text-[#0072BC]">
-                      Applications
+                      {nav.applications}
                     </Link>
                     <Link href={`/${locale}/catalogue`} className="hover:text-[#0072BC]">
-                      Catalogue
+                      {t.catalogue}
                     </Link>
                     <Link href={`/${locale}/privacy-policy`} className="hover:text-[#0072BC]">
-                      Privacy Policy
+                      {t.privacy}
                     </Link>
                     <Link href={`/${locale}/terms`} className="hover:text-[#0072BC]">
-                      Terms
+                      {t.terms}
                     </Link>
                   </div>
                 </div>
@@ -124,7 +125,7 @@ export function Footer() {
 
               <div className="grid items-start gap-6 border-t border-[#E2E8F0] pt-6 sm:grid-cols-12">
                 <div className="sm:col-span-5 sm:border-r sm:border-[#E2E8F0] sm:pr-6">
-                  <h3 className="text-sm font-semibold text-[#0F172A]">Visit us</h3>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{t.visitUs}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                     580–581, Upper Ground Floor, Jash Textile Market, Ring Road, Surat – 395002,
                     Gujarat, India
@@ -132,7 +133,7 @@ export function Footer() {
                 </div>
 
                 <div className="sm:col-span-3 sm:border-r sm:border-[#E2E8F0] sm:pr-6">
-                  <h3 className="text-sm font-semibold text-[#0F172A]">Contact</h3>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{t.contact}</h3>
                   <div className="mt-2 space-y-1 text-xs text-[#475569]">
                     <p>
                       <a href="mailto:sales@vaibhavsilks.com" className="hover:text-[#0072BC]">
@@ -154,19 +155,19 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="whitespace-nowrap rounded-full border border-[#CBD5E1] px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
                   >
-                    WhatsApp
+                    {t.whatsapp}
                   </a>
                   <a
                     href="mailto:sales@vaibhavsilks.com"
                     className="whitespace-nowrap rounded-full border border-[#CBD5E1] px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
                   >
-                    Email Sales
+                    {t.emailSales}
                   </a>
                   <a
                     href="tel:+918000123187"
                     className="whitespace-nowrap rounded-full border border-[#CBD5E1] px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0072BC] hover:text-[#0072BC]"
                   >
-                    Call Office
+                    {t.callOffice}
                   </a>
                 </div>
               </div>
@@ -175,7 +176,7 @@ export function Footer() {
 
           {/* Copyright Inside Box */}
           <div className="mt-10 border-t border-[#E2E8F0] pt-5 text-center text-xs text-[#64748B]">
-            Copyright © 2026 Vaibhav Silks. All rights reserved.
+            {t.copyright}
           </div>
         </div>
       </div>

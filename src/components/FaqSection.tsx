@@ -1,28 +1,14 @@
 'use client';
 
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { useState } from 'react';
-
-const FAQS = [
-  {
-    q: 'What types of fabrics do you manufacture?',
-    a: 'We specialize in polyester, viscose (rayon), nylon, and blended woven fabrics across 13 core categories including chiffon, crepe, satin, georgette, voile, jacquard, and uniform fabrics, alongside finished scarves, hijabs, stoles, and dupattas.',
-  },
-  {
-    q: 'How are international export orders handled?',
-    a: 'International orders are primarily handled in full-container quantities (20-foot or 40-foot containers). Share your required fabric quality, GSM, width, colours, and destination port to discuss availability and commercial terms.',
-  },
-  {
-    q: 'Where are inspection and packing carried out?',
-    a: 'Fabric inspection, cutting, and export-grade packing are carried out at our own facility in Surat, Gujarat, India, according to agreed buyer specifications.',
-  },
-  {
-    q: 'How do I request a bulk quotation?',
-    a: 'Submit your fabric specifications via our Request a Quote form, or connect directly with our export desk on WhatsApp (+91 8000123187) or email (sales@vaibhavsilks.com).',
-  },
-];
+import { DEFAULT_LOCALE, UI_STRINGS, isValidLocale } from '@/lib/i18n';
 
 export function FaqSection() {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
+  const t = UI_STRINGS[locale].faq;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -35,14 +21,13 @@ export function FaqSection() {
           {/* Left Column: Heading + Subcopy */}
           <div className="lg:col-span-4">
             <span className="faq-left block text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-              Frequently Asked
+              {t.eyebrow}
             </span>
             <h2 className="faq-left mt-3 text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] sm:text-5xl">
-              Detailed FAQ to clarify everything you want
+              {t.heading}
             </h2>
             <p className="faq-left mt-5 text-sm leading-relaxed text-[#475569] sm:text-base">
-              Key details on our woven fabric qualities, in-house Surat inspection, and
-              full-container export supply.
+              {t.subheading}
             </p>
           </div>
 
@@ -88,7 +73,7 @@ export function FaqSection() {
 
           {/* Right Column: Interactive Accordion Cards */}
           <div className="space-y-3.5 lg:col-span-5">
-            {FAQS.map((item, idx) => {
+            {t.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div

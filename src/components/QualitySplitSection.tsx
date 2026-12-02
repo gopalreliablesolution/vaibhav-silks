@@ -1,13 +1,17 @@
-import Image from 'next/image';
+'use client';
 
-const PILLARS = [
-  { num: '01', label: 'Defined specifications' },
-  { num: '02', label: 'In-house inspection' },
-  { num: '03', label: 'Custom cutting & packing' },
-  { num: '04', label: 'Full-container supply' },
-];
+import Image from 'next/image';
+import { useParams } from 'next/navigation';
+import { DEFAULT_LOCALE, UI_STRINGS, isValidLocale } from '@/lib/i18n';
+
+const PILLAR_NUMS = ['01', '02', '03', '04'] as const;
 
 export function QualitySplitSection() {
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
+  const t = UI_STRINGS[locale].quality;
+  const pillars = PILLAR_NUMS.map((num, idx) => ({ num, label: t.pillars[idx] ?? '' }));
+
   return (
     <section
       id="about"
@@ -30,23 +34,21 @@ export function QualitySplitSection() {
       <div className="flex flex-col justify-center bg-[#FAF8F5] px-8 py-14 text-[#0F172A] sm:px-14 lg:px-20">
         <div className="max-w-lg">
           <span className="quality-reveal block text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-            Made to Perform
+            {t.eyebrow}
           </span>
 
           <h2 className="quality-reveal mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-5xl">
-            Consistency is our signature.
+            {t.heading}
           </h2>
 
           <p className="quality-reveal mt-6 text-base leading-relaxed text-[#475569]">
-            Our fabrics are produced according to defined specifications and buyer requirements.
-            Fabric inspection, cutting, and packing are carried out at our own facility in Surat
-            for dependable bulk supply.
+            {t.body}
           </p>
 
           <div className="quality-reveal my-9 h-px w-full bg-[#E2E8F0]" />
 
           <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-            {PILLARS.map((item) => (
+            {pillars.map((item) => (
               <div key={item.num} className="quality-reveal flex items-baseline gap-3">
                 <span className="tabular-nums text-xs font-semibold tracking-wider text-[#0072BC]">
                   {item.num}
