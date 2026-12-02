@@ -1,0 +1,90 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Footer } from '@/components/Footer';
+import { SiteHeader } from '@/components/SiteHeader';
+import { FINISHED_PRODUCTS } from '@/data/catalogue';
+import { Locale } from '@/lib/i18n';
+import { buildMetadata } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return buildMetadata({
+    title: 'Finished Textile Products | Scarves, Hijabs, Dupattas & Uniform Sarees',
+    description:
+      'Vaibhav Silks supplies scarves, hijabs, Shaylas, stoles, dupattas, uniform sarees and uniform dupattas for wholesale and export.',
+    locale: locale as Locale,
+    path: '/finished-textile-products',
+  });
+}
+
+export default async function FinishedProductsHub({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const loc = locale as Locale;
+
+  return (
+    <div className="min-h-screen bg-white">
+      <SiteHeader locale={loc} />
+
+      <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
+              7 Finished Lines
+            </span>
+            <h1 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#0F172A]">
+              Finished Textile Products
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">
+              In addition to woven fabrics, Vaibhav Silks supplies scarves, hijabs, Shaylas,
+              stoles, dupattas, uniform sarees and uniform dupattas. Custom finished products can
+              be discussed according to fabric, dimensions, colours, finishing, packing, order
+              volume and production feasibility.
+            </p>
+            <div className="mt-6">
+              <Link
+                href={`/${locale}/request-a-quote`}
+                className="inline-flex rounded-lg bg-[#0072BC] px-6 py-3 text-sm font-semibold text-white hover:bg-[#005B96]"
+              >
+                Request Bulk Quotation
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]">
+              <Image
+                src="/images/faq-4.jpg"
+                alt="Finished textile products by Vaibhav Silks"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {FINISHED_PRODUCTS.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/${locale}/finished-textile-products/${item.slug}`}
+              className="group rounded-2xl border border-[#E2E8F0] bg-white p-6 transition hover:border-[#0072BC] hover:shadow-md"
+            >
+              <h2 className="text-xl font-semibold text-[#0F172A] group-hover:text-[#0072BC]">
+                {item.name}
+              </h2>
+              <p className="mt-2 text-sm text-[#475569]">{item.intro}</p>
+              <p className="mt-4 text-xs font-semibold text-[#0072BC]">View specifications →</p>
+            </Link>
+          ))}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

@@ -1,0 +1,83 @@
+import Link from 'next/link';
+import { Footer } from '@/components/Footer';
+import { SiteHeader } from '@/components/SiteHeader';
+import { APPLICATIONS_LIST, REGIONAL_MARKETS } from '@/data/catalogue';
+import { Locale } from '@/lib/i18n';
+import { buildMetadata } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return buildMetadata({
+    title: 'Fabric Applications & Regional Markets | Vaibhav Silks',
+    description:
+      'Explore 11 woven fabric applications and 5 regional garment markets across North Africa, the Gulf, West Africa, and East Africa.',
+    locale: locale as Locale,
+    path: '/applications',
+  });
+}
+
+export default async function ApplicationsHub({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const loc = locale as Locale;
+
+  return (
+    <div className="min-h-screen bg-white">
+      <SiteHeader locale={loc} />
+
+      <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
+          11 Applications &amp; 5 Regional Markets
+        </span>
+        <h1 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#0F172A]">
+          Applications &amp; Regional Markets
+        </h1>
+        <p className="mt-3 max-w-2xl text-base text-[#475569]">
+          Woven fabrics tailored to garment manufacturing, embroidery, digital printing, modest
+          fashion, headwear, uniforms, and regional clothing traditions.
+        </p>
+
+        <h2 className="mt-10 text-2xl font-bold text-[#0F172A]">11 Fabric Applications</h2>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {APPLICATIONS_LIST.map((app) => (
+            <Link
+              key={app.slug}
+              href={`/${locale}/applications/${app.slug}`}
+              className="group rounded-2xl border border-[#E2E8F0] bg-white p-6 transition hover:border-[#0072BC] hover:shadow-sm"
+            >
+              <h3 className="text-lg font-semibold text-[#0F172A] group-hover:text-[#0072BC]">
+                {app.name}
+              </h3>
+              <p className="mt-1.5 text-xs font-medium text-[#0072BC]">{app.examples}</p>
+              <p className="mt-2 text-sm text-[#475569]">{app.summary}</p>
+            </Link>
+          ))}
+        </div>
+
+        <h2 className="mt-14 text-2xl font-bold text-[#0F172A]">5 Regional Export Markets</h2>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {REGIONAL_MARKETS.map((reg, idx) => (
+            <Link
+              key={reg.slug}
+              href={`/${locale}/applications/${reg.slug}`}
+              className={`group rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition hover:border-[#0072BC] ${
+                idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+              }`}
+            >
+              <h3 className="text-lg font-semibold text-[#0F172A] group-hover:text-[#0072BC]">
+                {reg.h1}
+              </h3>
+              <p className="mt-2 text-sm text-[#475569]">{reg.intro}</p>
+              <p className="mt-3 text-xs font-semibold text-[#0072BC]">View market guide →</p>
+            </Link>
+          ))}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
