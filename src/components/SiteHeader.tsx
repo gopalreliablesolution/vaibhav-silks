@@ -121,18 +121,6 @@ export function SiteHeader({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
       {/* Mega-Menu Dropdown */}
       {megaMenu === 'fabrics' && (
         <div className="absolute left-4 right-4 top-full z-50 mt-2 hidden rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xl sm:left-6 sm:right-6 lg:block lg:left-8 lg:right-8">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0072BC]">
-              13 Woven Fabric Categories
-            </span>
-            <Link
-              href={`/${locale}/fabrics`}
-              onClick={() => setMegaMenu(null)}
-              className="text-xs font-semibold text-[#0F172A] hover:text-[#0072BC]"
-            >
-              View all categories →
-            </Link>
-          </div>
           <div className="grid grid-cols-4 gap-2">
             {FABRIC_CATEGORIES.map((cat) => (
               <Link
@@ -145,23 +133,20 @@ export function SiteHeader({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
               </Link>
             ))}
           </div>
+          <div className="mt-4 flex justify-end border-t border-[#E2E8F0] pt-4">
+            <Link
+              href={`/${locale}/fabrics`}
+              onClick={() => setMegaMenu(null)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0072BC] transition hover:border-[#0072BC] hover:bg-[#0072BC] hover:text-white"
+            >
+              View all categories →
+            </Link>
+          </div>
         </div>
       )}
 
       {megaMenu === 'finished' && (
         <div className="absolute left-4 right-4 top-full z-50 mt-2 hidden rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xl sm:left-6 sm:right-6 lg:block lg:left-8 lg:right-8">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0072BC]">
-              7 Finished Textile Product Lines
-            </span>
-            <Link
-              href={`/${locale}/finished-textile-products`}
-              onClick={() => setMegaMenu(null)}
-              className="text-xs font-semibold text-[#0F172A] hover:text-[#0072BC]"
-            >
-              View all finished products →
-            </Link>
-          </div>
           <div className="grid grid-cols-4 gap-2">
             {FINISHED_PRODUCTS.map((item) => (
               <Link
@@ -173,6 +158,15 @@ export function SiteHeader({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
                 {item.name}
               </Link>
             ))}
+          </div>
+          <div className="mt-4 flex justify-end border-t border-[#E2E8F0] pt-4">
+            <Link
+              href={`/${locale}/finished-textile-products`}
+              onClick={() => setMegaMenu(null)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0072BC] transition hover:border-[#0072BC] hover:bg-[#0072BC] hover:text-white"
+            >
+              View all finished products →
+            </Link>
           </div>
         </div>
       )}
