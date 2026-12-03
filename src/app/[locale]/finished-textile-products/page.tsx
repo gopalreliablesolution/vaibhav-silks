@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { FINISHED_PRODUCTS } from '@/data/catalogue';
 import { Locale } from '@/lib/i18n';
+import { PAGE_STRINGS } from '@/lib/page-i18n';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,6 +25,7 @@ export default async function FinishedProductsHub({
 }) {
   const { locale } = await params;
   const loc = locale as Locale;
+  const t = PAGE_STRINGS[loc].finished;
 
   return (
     <div className="min-h-screen bg-white">
@@ -33,23 +35,18 @@ export default async function FinishedProductsHub({
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-              7 Finished Lines
+              {t.eyebrow}
             </span>
             <h1 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#0F172A]">
-              Finished Textile Products
+              {t.h1}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#475569]">
-              In addition to woven fabrics, Vaibhav Silks supplies scarves, hijabs, Shaylas,
-              stoles, dupattas, uniform sarees and uniform dupattas. Custom finished products can
-              be discussed according to fabric, dimensions, colours, finishing, packing, order
-              volume and production feasibility.
-            </p>
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">{t.intro}</p>
             <div className="mt-6">
               <Link
                 href={`/${locale}/request-a-quote`}
                 className="inline-flex rounded-lg bg-[#0072BC] px-6 py-3 text-sm font-semibold text-white hover:bg-[#005B96]"
               >
-                Request Bulk Quotation
+                {t.cta}
               </Link>
             </div>
           </div>
@@ -78,7 +75,7 @@ export default async function FinishedProductsHub({
                 {item.name}
               </h2>
               <p className="mt-2 text-sm text-[#475569]">{item.intro}</p>
-              <p className="mt-4 text-xs font-semibold text-[#0072BC]">View specifications →</p>
+              <p className="mt-4 text-xs font-semibold text-[#0072BC]">{t.viewSpecs}</p>
             </Link>
           ))}
         </div>

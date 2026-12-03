@@ -3,6 +3,7 @@ import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { COMPANY_INFO } from '@/data/catalogue';
 import { Locale } from '@/lib/i18n';
+import { PAGE_STRINGS } from '@/lib/page-i18n';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,6 +27,7 @@ export default async function RequestAQuotePage({
   const { locale } = await params;
   const { product, quality } = await searchParams;
   const loc = locale as Locale;
+  const t = PAGE_STRINGS[loc].quote;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -36,40 +38,33 @@ export default async function RequestAQuotePage({
           <div className="space-y-6 lg:col-span-4">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-                B2B &amp; Export Desk
+                {t.eyebrow}
               </span>
               <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[#0F172A] sm:text-4xl">
-                Request a Bulk Quote
+                {t.h1}
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                Share your fabric quality, GSM, usable width, and destination port. International
-                orders are primarily handled in 20ft and 40ft container quantities.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">{t.intro}</p>
             </div>
 
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-                What Happens Next
+                {t.nextTitle}
               </h2>
               <ol className="mt-4 space-y-3 text-sm text-[#475569]">
                 <li>
-                  <strong className="text-[#0F172A]">1. Instant Confirmation:</strong> You receive
-                  an automatic confirmation email from {COMPANY_INFO.emailInfo} with your
-                  reference number.
+                  <strong className="text-[#0F172A]">{t.step1Label}</strong> {t.step1Body}
                 </li>
                 <li>
-                  <strong className="text-[#0F172A]">2. Export Team Review:</strong> Our Surat
-                  sales team reviews your specifications and destination port.
+                  <strong className="text-[#0F172A]">{t.step2Label}</strong> {t.step2Body}
                 </li>
                 <li>
-                  <strong className="text-[#0F172A]">3. Tailored Quotation:</strong> We respond
-                  with availability, packing, and commercial terms.
+                  <strong className="text-[#0F172A]">{t.step3Label}</strong> {t.step3Body}
                 </li>
               </ol>
             </div>
 
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-xs text-[#475569]">
-              <p className="font-semibold text-[#0F172A]">Direct Surat Contact</p>
+              <p className="font-semibold text-[#0F172A]">{t.directTitle}</p>
               <p className="mt-2">{COMPANY_INFO.address}</p>
               <p className="mt-2 tabular-nums">WhatsApp / Tel: {COMPANY_INFO.mobile}</p>
               <p className="mt-1">Email: {COMPANY_INFO.emailSales}</p>

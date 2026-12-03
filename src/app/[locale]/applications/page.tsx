@@ -3,6 +3,7 @@ import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { APPLICATIONS_LIST, REGIONAL_MARKETS } from '@/data/catalogue';
 import { Locale } from '@/lib/i18n';
+import { PAGE_STRINGS } from '@/lib/page-i18n';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,6 +24,7 @@ export default async function ApplicationsHub({
 }) {
   const { locale } = await params;
   const loc = locale as Locale;
+  const t = PAGE_STRINGS[loc].applications;
 
   return (
     <div className="min-h-screen bg-white">
@@ -30,17 +32,14 @@ export default async function ApplicationsHub({
 
       <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-          11 Applications &amp; 5 Regional Markets
+          {t.eyebrow}
         </span>
         <h1 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#0F172A]">
-          Applications &amp; Regional Markets
+          {t.h1}
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-[#475569]">
-          Woven fabrics tailored to garment manufacturing, embroidery, digital printing, modest
-          fashion, headwear, uniforms, and regional clothing traditions.
-        </p>
+        <p className="mt-3 max-w-2xl text-base text-[#475569]">{t.intro}</p>
 
-        <h2 className="mt-10 text-2xl font-bold text-[#0F172A]">11 Fabric Applications</h2>
+        <h2 className="mt-10 text-2xl font-bold text-[#0F172A]">{t.appsHeading}</h2>
         <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {APPLICATIONS_LIST.map((app) => (
             <Link
@@ -57,7 +56,7 @@ export default async function ApplicationsHub({
           ))}
         </div>
 
-        <h2 className="mt-14 text-2xl font-bold text-[#0F172A]">5 Regional Export Markets</h2>
+        <h2 className="mt-14 text-2xl font-bold text-[#0F172A]">{t.marketsHeading}</h2>
         <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {REGIONAL_MARKETS.map((reg, idx) => (
             <Link
@@ -71,7 +70,7 @@ export default async function ApplicationsHub({
                 {reg.h1}
               </h3>
               <p className="mt-2 text-sm text-[#475569]">{reg.intro}</p>
-              <p className="mt-3 text-xs font-semibold text-[#0072BC]">View market guide →</p>
+              <p className="mt-3 text-xs font-semibold text-[#0072BC]">{t.viewMarket}</p>
             </Link>
           ))}
         </div>

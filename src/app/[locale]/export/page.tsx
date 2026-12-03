@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Locale } from '@/lib/i18n';
+import { PAGE_STRINGS } from '@/lib/page-i18n';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ExportPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as Locale;
+  const t = PAGE_STRINGS[loc].exportPage;
 
   return (
     <div className="min-h-screen bg-white">
@@ -28,28 +30,19 @@ export default async function ExportPage({ params }: { params: Promise<{ locale:
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-              20ft &amp; 40ft Container Supply
+              {t.eyebrow}
             </span>
             <h1 className="mt-3 text-4xl font-bold tracking-[-0.02em] text-[#0F172A] sm:text-5xl">
-              Bulk Fabric Exporter from India
+              {t.h1}
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#475569]">
-              Vaibhav Silks manufactures and exports woven fabrics from Surat, India. Our range
-              includes Chiffon, Crepe, Satin, Georgette, Voile, Metallic Jacquard, Self Jacquard,
-              Viscose, Nylon, Dobby &amp; Chanderi, Slub, Microfiber and Uniform fabrics.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#475569]">
-              International orders are primarily handled in full-container quantities (20-foot or
-              40-foot containers). Please share fabric specifications, colours, quantity and
-              destination port so that we can discuss availability, packing, lead time and
-              commercial terms.
-            </p>
+            <p className="mt-5 text-base leading-relaxed text-[#475569]">{t.p1}</p>
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">{t.p2}</p>
             <div className="mt-7">
               <Link
                 href={`/${locale}/request-a-quote`}
                 className="inline-flex rounded-lg bg-[#0072BC] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#005B96]"
               >
-                Request Export Quotation
+                {t.cta}
               </Link>
             </div>
           </div>
@@ -69,12 +62,7 @@ export default async function ExportPage({ params }: { params: Promise<{ locale:
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-4">
-          {[
-            { num: '01', title: 'Specification Intake', body: 'Share fabric quality, GSM, usable width, colour requirements, volume, and destination port.' },
-            { num: '02', title: 'Swatch & Quality Review', body: 'Align on reference samples, construction, and finish prior to bulk order confirmation.' },
-            { num: '03', title: 'Surat Inspection & Packing', body: 'In-house fabric inspection, cutting, and export-grade roll or bale packing in Surat.' },
-            { num: '04', title: 'Container Dispatch', body: '20ft / 40ft container loading with commercial invoice and export packing documentation.' },
-          ].map((step) => (
+          {t.steps.map((step) => (
             <div key={step.num} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
               <span className="tabular-nums text-xs font-bold tracking-wider text-[#0072BC]">
                 STEP {step.num}

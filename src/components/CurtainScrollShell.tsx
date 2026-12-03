@@ -214,13 +214,39 @@ export function CurtainScrollShell({
       }
     };
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        if (!canGoNext()) return;
+        e.preventDefault();
+        goToSlide(activeRef.current + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        if (!canGoPrev()) return;
+        e.preventDefault();
+        goToSlide(activeRef.current - 1);
+      }
+    };
+
     window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKeyDown);
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchend', onTouchEnd, { passive: true });
     document.addEventListener('click', onHashClick);
 
     return () => {
       window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchend', onTouchEnd);
       document.removeEventListener('click', onHashClick);

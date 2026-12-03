@@ -5,44 +5,26 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { PointerEvent, useEffect, useRef, useState } from 'react';
 import { DEFAULT_LOCALE, UI_STRINGS, isValidLocale } from '@/lib/i18n';
+import { PAGE_STRINGS } from '@/lib/page-i18n';
 
-const ARTICLES = [
-  {
-    category: 'Fabric Guide',
-    title: 'Chiffon & Georgette: GSM and Drape Guide for Importers',
-    image: '/images/hero-fabric-rolls.jpg',
-    href: '#quote',
-  },
-  {
-    category: 'Export Logistics',
-    title: 'Full-Container (20ft & 40ft) Packing Standards in Surat',
-    image: '/images/quality-banner.jpg',
-    href: '#quote',
-  },
-  {
-    category: 'Regional Markets',
-    title: 'Woven Qualities for North African & Gulf Traditional Wear',
-    image: '/images/faq-1.jpg',
-    href: '#quote',
-  },
-  {
-    category: 'Production',
-    title: 'Digital Printing & Solid-Dyed Finishes on Polyester & Viscose',
-    image: '/images/faq-2.jpg',
-    href: '#quote',
-  },
-  {
-    category: 'Institutional',
-    title: 'Uniform Saree & Dupatta Specifications for Bulk Buyers',
-    image: '/images/faq-3.jpg',
-    href: '#quote',
-  },
+const ARTICLES_BASE = [
+  { image: '/images/hero-fabric-rolls.jpg', href: '#quote' },
+  { image: '/images/quality-banner.jpg', href: '#quote' },
+  { image: '/images/faq-1.jpg', href: '#quote' },
+  { image: '/images/faq-2.jpg', href: '#quote' },
+  { image: '/images/faq-3.jpg', href: '#quote' },
 ];
 
 export function BlogSection() {
   const params = useParams<{ locale?: string }>();
   const locale = params?.locale && isValidLocale(params.locale) ? params.locale : DEFAULT_LOCALE;
   const t = UI_STRINGS[locale].blog;
+  const articleTexts = PAGE_STRINGS[locale].blogArticles;
+  const articles = ARTICLES_BASE.map((base, idx) => ({
+    ...base,
+    category: articleTexts[idx]?.category ?? '',
+    title: articleTexts[idx]?.title ?? '',
+  }));
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const pausedRef = useRef(false);
@@ -103,7 +85,7 @@ export function BlogSection() {
     }
   };
 
-  const loopItems = [...ARTICLES, ...ARTICLES];
+  const loopItems = [...articles, ...articles];
 
   return (
     <section

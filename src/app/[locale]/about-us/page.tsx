@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { Locale } from '@/lib/i18n';
+import { PAGE_STRINGS } from '@/lib/page-i18n';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AboutUsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as Locale;
+  const t = PAGE_STRINGS[loc].about;
 
   return (
     <div className="min-h-screen bg-white">
@@ -28,35 +30,25 @@ export default async function AboutUsPage({ params }: { params: Promise<{ locale
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0072BC]">
-              Est. 1990 • Surat, India
+              {t.eyebrow}
             </span>
             <h1 className="mt-3 text-4xl font-bold tracking-[-0.02em] text-[#0F172A] sm:text-5xl">
-              About Vaibhav Silks
+              {t.h1}
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#475569]">
-              Established in 1990, Vaibhav Silks is a Surat-based manufacturer and exporter of
-              woven fabrics specializing in polyester, viscose (rayon), nylon and blends. Our
-              range includes chiffon, crepe, satin, georgette, voile, metallic and self jacquard,
-              viscose, nylon, dobby, chanderi, slub, microfiber and uniform fabrics, as well as
-              scarves, hijabs, Shaylas, stoles, dupattas, uniform sarees and uniform dupattas.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#475569]">
-              Our fabrics are produced to defined specifications. Inspection, cutting and packing
-              are carried out at our own facility in Surat. We serve domestic wholesale buyers and
-              international bulk importers.
-            </p>
+            <p className="mt-5 text-base leading-relaxed text-[#475569]">{t.p1}</p>
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">{t.p2}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={`/${locale}/fabrics`}
                 className="rounded-lg bg-[#0072BC] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#005B96]"
               >
-                Explore 13 Fabric Categories
+                {t.ctaFabrics}
               </Link>
               <Link
                 href={`/${locale}/request-a-quote`}
                 className="rounded-lg border border-[#E2E8F0] px-6 py-3 text-sm font-semibold text-[#0F172A] transition hover:bg-[#F8FAFC]"
               >
-                Send Bulk Enquiry
+                {t.ctaEnquiry}
               </Link>
             </div>
           </div>
@@ -77,18 +69,12 @@ export default async function AboutUsPage({ params }: { params: Promise<{ locale
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8">
-            <h2 className="text-xl font-semibold text-[#0F172A]">Vision</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-              To be a trusted global supplier of woven fabrics through product variety, dependable
-              service and long-term relationships.
-            </p>
+            <h2 className="text-xl font-semibold text-[#0F172A]">{t.visionTitle}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">{t.visionBody}</p>
           </div>
           <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-8">
-            <h2 className="text-xl font-semibold text-[#0F172A]">Mission</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-              To understand buyer requirements and offer suitable fabric solutions with consistent
-              specifications and responsive service.
-            </p>
+            <h2 className="text-xl font-semibold text-[#0F172A]">{t.missionTitle}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">{t.missionBody}</p>
           </div>
         </div>
       </main>
